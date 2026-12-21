@@ -1,0 +1,23 @@
+﻿網頁版操作截圖｜官方說明頁原圖（英文介面，教材版次 2026-12-21）
+按鈕位置與文字可能因版本而異，以功能名稱核對。此處提供原始圖檔 SHA-256。
+
+0.png  https://help.openai.com/en/articles/9237897-chatgpt-search
+94af362ce8c8df7097009e17b37e86d65ac63db599b278c0f40fb7b3f6c42f87
+
+1.png  https://help.openai.com/en/articles/9237897-chatgpt-search
+970f1bbba129cdc99fad01501cf514ea360ce8f578eb94aaff22568e01a74b08
+
+2.png  https://support.microsoft.com/en-us/word/transcribe-your-recordings
+ed94ed385bc0d5e1be8c7fcb9cddec40968d33a954db79e93bdcb7ad53f97564
+
+3.png  https://support.microsoft.com/en-us/word/transcribe-your-recordings
+0cfc5e5ca4bd04ae17e07af3b5deccd92bdeb248e36e6156126069e51b1d3bca
+
+4.png  https://support.microsoft.com/en-us/word/transcribe-your-recordings
+37136f51c9a181c4eedfa54d7fbfcfcf3b3f56a98e9a77a98b86036e9fd00c02
+
+5.png  https://support.microsoft.com/en-us/word/transcribe-your-recordings
+f71e54f61f7af187046559d5a2c2f7ca5d177f3b27f5f4a8a2762f2d39c95530
+
+6.png  https://support.microsoft.com/en-us/excel/fill-a-formula-down-into-adjacent-cells
+4017e200ab491086dd7e2dcde4e29a8c4df9a2f9241abac33107bf59a67b6843
