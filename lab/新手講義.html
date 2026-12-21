@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>第一次用 AI｜從找資料到跨日交班</title>
+<style>body{font:19px/1.62 system-ui,"Microsoft JhengHei",sans-serif;margin:0 auto;max-width:900px;background:#f3f6ed;color:#143f42}section{background:white;margin:18px 0;padding:5%}header{color:#8b461d;font-weight:bold;border-bottom:2px solid;padding-bottom:8px}h1{font-size:1.65em;line-height:1.3;margin:.65em 0}h2{font-size:1.14em;margin:1em 0 .3em}p{margin:.45em 0}blockquote{margin:12px 0;padding:12px 18px;background:#edf6ef;border-left:4px solid #277467}button,input,select,textarea{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}button{background:#164946;color:white;border:none;cursor:pointer;margin:4px}textarea{display:block;width:100%}summary{font-weight:bold;color:#82411c;cursor:pointer}#found{max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}small{display:block}article{border-top:1px solid #bfd3cf;padding:10px 0}label{display:block}h3{font-size:1em}.paper{display:none}@page{size:A4;margin:15mm}@media print{.screen{display:none}.paper{display:block}body{font-size:11.8pt;line-height:1.55;background:white}section{padding:0;margin:0;break-after:page}section:last-of-type{break-after:auto}header{font-size:11pt}h2{margin-top:15px}.line{height:32px;border-bottom:1px solid}}</style>
+<section><header>公務 AI 入門　／　01　從問題找回原文</header>
+<h1>主管問「這筆錢可以公告了嗎？」</h1>
+<p>你剛接手培訓案 T01。上週資料寫 15 萬元，同事說是 50 萬元。先不用登入任何 AI 網站，試著找出一句能回答主管的原文。</p>
+<h2>用 Chat，先學會問清楚</h2>
+<p>Chat 就是用對話交代事情。把允許使用的材料貼上，說明你希望得到的結果，再依回答繼續追問。你寫的這段要求就叫提示詞。</p>
+<blockquote>請只用我提供的培訓案兩份來稿，比較金額、核定狀態和公告指示。每項附檔名與原句。沒有寫的地方標「未提供」。</blockquote>
+<p>這個要求要和兩份材料一起交給 AI。只有檔名，網頁上的 AI 未必看得到電腦裡的文字。</p>
+<h2>自己先查一次，再比對 AI 的回答</h2>
+<p>打開 student → Agent工作區 → 收件，找檔名含 T01 的兩份來稿。再打開會議核對稿.txt，按 Ctrl + F 先找「50」，再找「五十」。</p>
+<div class=screen><p>下面是相同的八份模擬文字，直接比對字詞，不會把內容送到網路。空白搜尋可閱讀所選檔案。</p>
+<label>資料範圍 <select id=scope><option value="">全部八份</option></select></label><label>關鍵字 <input id=key value="T01"></label><button id=run>搜尋原文</button><button id=test>試找 50</button><button id=test2>改找五十</button>
+<div id=found aria-live=polite></div></div>
+<div class=paper><p><b>第一版</b>　舊表暫列 15 萬元。場地待確認。</p><p><b>第二版</b>　修正申請為 50 萬元，尚未核定，先不公告。</p><p><b>原音 00:49</b>　這次申請的金額是五十萬元。預算還沒有通過，請先不要對外公告。</p></div>
+<h2>請用一句話回答主管，再註明出處</h2>
+<p>根據哪一版？哪幾個字表示不能公告？如果主管追問核准文號，你能查到嗎？</p><div class=paper><div class=line></div><div class=line></div></div>
+<details class=screen><summary>先回答再看範例</summary><p>依 03_T01_v2.txt 及原音 00:49，50 萬元是申請數，尚未核定，先不公告。提供的文件中查無核准文號。T01 是本題案號。</p></details>
+<p>若檔案打不開、掃描文字不清或不同來源互相矛盾，就列出尚未查清的部分，找承辦人確認。別把「我沒搜到」說成「從來沒有」。</p></section>
+<section><header>公務 AI 入門　／　02　把工作交給下一個人</header>
+<h1>今天處理完，明天誰能接手？</h1>
+<p>一次改通知，和 Chat 來回討論就很方便。如果每週都要查多份來稿、比對清單、另存草稿，可以把這串步驟交給有工具和權限的 Agent。</p>
+<h2>只讓它做交代過的事</h2>
+<blockquote>只查這個練習副本。先讀應交名單，再依單位、案號和版次比對收件。先列出缺件與計畫，等我確認再新增草稿。不要覆寫原文或寄信。</blockquote>
+<p>Chat 也能搭配工具，Agent 也可能在對話視窗裡工作。兩者都需要人確認來源。做完要把採用版本、修改理由和下一步存下來，下次再讀。</p>
+<h2>換人試一次</h2>
+<p>昨天，活動改到 3 月 22 日，場地仍待書面確認。今天才收到模擬回覆「同意借用 3 月 22 日的活動場地。」這封回覆沒有提到預算和名額。</p>
+<p>請保留昨天的原文，另寫交班稿。交給同桌，請他指出今天能改哪一件事，哪兩件還不能答應。</p>
+<div class=screen><label>① 來由與來源<textarea id=from rows=2 placeholder="案號、採用檔名或原音時間"></textarea></label><label>② 改動與理由<textarea id=why rows=2 placeholder="原本怎麼寫？依哪份回覆改成什麼？"></textarea></label><label>③ 未完事項與下一步<textarea id=next rows=2 placeholder="找誰、查什麼？沒有期限就寫未提供。"></textarea></label><button id=save>下載交班稿.txt</button><small id=msg>請只寫模擬資料，關閉前先下載。重新整理會清空欄位。</small></div>
+<div class=paper>① 來由與來源<div class=line></div>② 改動與理由<div class=line></div>③ 未完事項與下一步<div class=line></div></div>
+<h2>交班後，最後回頭看一次</h2><p>打開你寫的檔案。接手的人能否找回原句？能否區分「已寫好草稿」和「已經核准」？哪一個查核步驟值得下次再用？</p>
+<small>只用合成資料。講師示範時，讀取本機檔案的工具也可能把內容送往模型服務。真實資料須先確認機關規定與可用環境。</small></section>
+<script>const docs={"上週紀錄.txt": "上週僅暫列培訓預算 15 萬元，日期暫訂 3 月 15 日。以本週最新來稿及會議核對稿為準。", "應交名單.txt": "第 07 次模擬週報｜應交順序為培訓組、宣導組、裝備組、後勤組。每組一案。同單位同案取數字最大的版次，舊版保留備查。同版衝突標待核，缺交列待催。未提及的期限寫未提供。", "收件/01_T01_v1.txt": "單位　培訓組\n案號　T01\n版次　1\n案由　師資培訓\n說明　舊表暫列 15 萬元。場地待確認。", "收件/02_P02_v1.txt": "單位　宣導組\n案號　P02\n版次　1\n案由　通知草稿\n說明　場地待書面確認，通知暫不發布。", "收件/03_T01_v2.txt": "單位　培訓組\n案號　T01\n版次　2\n案由　師資培訓\n說明　修正申請為 50 萬元，尚未核定，先不公告。場地待書面確認。", "收件/04_E03_v1.txt": "單位　裝備組\n案號　E03\n版次　1\n案由　氣瓶清冊\n說明　原始資料 12 列。以 2026/06/30 為統計基準，待清洗與分類。", "會議核對稿.txt": "00:00 主席　大家好，今天開會討論老師的培訓活動。原本的活動日期是三月十五日。場地確定了嗎？\n00:10 小王　我是小王，三月十五日已經有人使用這個場地。我們還在等管理員的書面回覆，場地還沒確定。\n00:20 主席　活動改到三月二十二日。請小陳跟管理員確認場地，在三月八日下班前回報。\n00:30 小陳　我是小陳，我會在三月八日下班前回報。請問需要先找其他場地嗎？\n00:38 主席　其他場地還沒有決定。現在請看原來的預算表。\n00:44 小陳　原來的金額是十五萬元。這次要申請多少錢？\n00:49 主席　這次申請的金額是五十萬元。預算還沒有通過，請先不要對外公告。請小王修改預算表。\n00:59 小王　我是小王，我來修改預算表。請問要不要邀請局長出席這次活動？\n01:07 主席　是否邀請局長還沒有決定。下次開會再討論，現在先不要發出邀請。\n01:14 小陳　請問報名人數可以限制在八十人嗎？\n01:19 主席　報名人數上限還沒有決定，要等場地確認以後再討論。今天的會議到這裡，謝謝大家。", "週報範本.txt": "第 07 次週報｜內部草稿，待覆核\n一、收件統計（應交、實收檔數、實交單位、缺交單位）\n二、各案進度（依名單順序，逐案附採用檔名，舊版另註）\n三、待確認事項（列出需回查的原文、負責人及期限。無依據寫未提供）"},el=x=>document.getElementById(x);for(let n in docs)el('scope').add(new Option(n,n));function query(){let q=el('key').value.trim(),k=el('scope').value,res=[];for(let [n,d] of Object.entries(docs)){if(k&&n!==k)continue;let lines=d.split('\n').filter(l=>l.includes(q));if(lines.length||n.includes(q))res.push(n+'\n'+(n.includes(q)?d:lines.join('\n')))}el('found').textContent='找到 '+res.length+' 份文件。'+(res.length?'\n'+res.join('\n\n'):'試試其他寫法，或確認資料範圍。')}el('run').onclick=query;el('scope').onchange=query;el('key').onkeydown=e=>{if(e.key==='Enter')query()};for(let [id,q] of [['test','50'],['test2','五十']])el(id).onclick=()=>{el('scope').value='會議核對稿.txt';el('key').value=q;query()};el('save').onclick=()=>{let data=['from','why','next'].map(n=>el(n).value.trim());if(data.some(x=>!x)){el('msg').textContent='請先完成三欄。';return}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map((x,i)=>['來源','改動','下一步'][i]+'　'+x).join('\r\n')],{type:'text/plain'}));a.download='交班稿.txt';a.click();el('msg').textContent='按 Ctrl+J 找到交班稿，重開並核對。'};query()</script>
