@@ -17,7 +17,7 @@ function btn(t,js){return '<button onclick="'+js+'">'+t+'</button>'}
 function box(id,title,b){return '<section id="'+id+'"><h2>'+title+'</h2>'+b+'</section>'}
 function more(t,b){return '<details><summary>'+t+'</summary>'+b+'</details>'}
 function ask(j,key=''){return '<blockquote>'+prompts[j]+'</blockquote>'+btn(key?'複製提示詞＋我的內容':'複製提示詞',"copy("+j+",'"+key+"')")}
-function audio(){return '<audio id="audio" controls preload="metadata" src="meeting.mp3"></audio> '+[0,10,20,38,44,49,67,79].map(t=>btn(t+' 秒','jump('+t+')')).join('')}
+function audio(){return dl('meeting.mp3','下載合成錄音 meeting.mp3')+'<br><audio id="audio" controls preload="metadata" src="meeting.mp3"></audio> '+[0,10,20,38,44,49,67,79].map(t=>btn(t+' 秒','jump('+t+')')).join('')}
 function jump(t){$('audio').currentTime=t;$('audio').play().catch(()=>say('請直接按播放鍵'))}
 function external(url,t){return '<a href="'+url+'" target="_blank" rel="noopener">'+t+' ↗</a>'}
 function dl(name,t=name){return '<a download href="'+name+'">'+t+'</a>'}
@@ -29,7 +29,7 @@ function resetNotice(){fields.notice='明天下午兩點開師資培訓籌備會
 prompts.push('請改成兩點，第一點寫時間與地點狀態，第二點寫要帶的資料。')
 const heads=['會議目的','活動日期','場地','經費','分工','未決事項'];
 prompts.push('只依下方已核對的會議紀錄，依序輸出會議目的、活動日期、場地、經費、分工、未決事項。每題一行純文字，共六行，不加標題、空行或編號。各行保留原音時間碼，未提供標［核］。經費列保留申請、核定狀態和公告指示。每行最多 80 字。')
-function briefBox(){return box('make','第 27 頁　把同一段文字變成六頁交班簡報','<p>先回第 4 步確認「會議紀錄」已填好。下方按鈕會連同那份紀錄一起複製。把它貼進 ChatGPT 新對話，回來貼入六行。也可以自己寫。</p>'+ask(6,'minutes')+area('brief','每行一頁，依序寫目的、活動日期、場地、經費、分工、未決事項。每行最多 80 字。',7)+btn('比較排版前後','showBrief(false)')+btn('下載交班簡報','showBrief(true)')+'<p>只檢查行數和長度。請自行核對交班簡報第 4 頁的金額、狀態、公告指示和時間碼。下載後用瀏覽器開啟，按 Ctrl+P 可列印成六頁。</p><div id="bp" aria-live="polite"></div>'+more('卡住才用六行備援，請在待補欄註明','<pre style="white-space:pre-wrap">'+fallbackSix+'</pre>'))}
+function briefBox(){return box('make','第 27 頁　把同一段文字變成六頁交班簡報','<p>先回第 4 步確認「會議紀錄」已填好，也可以在本單元上方貼入。下方按鈕會連同那份紀錄一起複製。把它貼進 ChatGPT 新對話，回來貼入六行。也可以自己寫。</p>'+ask(6,'minutes')+area('brief','每行一頁，依序寫目的、活動日期、場地、經費、分工、未決事項。每行最多 80 字。',7)+btn('比較排版前後','showBrief(false)')+btn('下載交班簡報','showBrief(true)')+'<p>只檢查行數和長度。請自行核對交班簡報第 4 頁的金額、狀態、公告指示和時間碼。下載後用瀏覽器開啟，按 Ctrl+P 可列印成六頁。</p><div id="bp" aria-live="polite"></div>'+more('卡住才用六行備援，請在待補欄註明','<pre style="white-space:pre-wrap">'+fallbackSix+'</pre>'))}
 const fallbackSix='確認師資培訓的活動日期與分工（00:00）\n活動改為 3 月 22 日（00:20）\n活動場地仍等書面回覆（00:10）\n申請 50 萬元，尚未核定，先不公告（00:49）\n小陳 3 月 8 日下班前回報場地。小王修預算表，期限未提供（00:20、00:49）\n是否邀請局長和名額上限都未決定（01:07、01:19）'
 function showBrief(save){
 const lines=$('brief').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),p=$('bp');p.replaceChildren()
@@ -51,7 +51,7 @@ shot(1)
 case 1:return '<h1>開完籌備會，先用 Whisper 把聲音轉成文字</h1>先建立不會同步的「AI練習」資料夾。兩種轉錄都使用解壓後的 meeting.mp3，約 87 秒。'+box('prep','第 19 頁　1　先確認檔案與本機工具',audio()+'<p>用 Win+E 找到 student 資料夾，確認看得到 meeting.mp3。按 0 秒聽籌備會開場，再開啟課前備妥的 AutoTranscribe.exe，選「試跑英文範例」。試跑成功再處理中文錄音。</p>'+more('找不到程式或被封鎖','請找講師換核准席位。'+external(win,'Windows x64 測試版')+'約 131 MiB，未簽章，僅限核准環境解壓縮全部，勿略過防護。'))+
 box('localroute','第 19 頁　2　操作 AutoTranscribe.exe','<p>本機程式需獲准執行，不能在本頁直接辨識。若受阻，改用核准席位。</p><p>選中文 → 選檔並開始 → meeting.mp3。完成後按「查看所有結果」，在 output 最新的 meeting 資料夾開 transcript.txt。</p>'+more('備援　只有程式受阻才用 Buzz','在已核准的 Buzz 按 Ctrl+O 選同一份音檔。選 Transcribe、Chinese、本機 Whisper.cpp 多語 base 或 tiny。按 Run，完成後開結果並匯出 TXT。不要選 .en 或雲端 API。'))+
 box('localsave','第 19 頁　3　保留本機原稿','記事本按 Ctrl+A、Ctrl+C，回此頁貼上。'+area('local','本機原稿',3)+btn('下載 local.txt',"saveText('local','local.txt')")+' 移到 AI練習，重開確認首尾。')+shot(2)+box('pause','第 20 頁　休息（兩小時班 7 分鐘，三小時班 10 分鐘）','確認 local.txt 已存檔，按儲存進度。休息後開第 3 步。'+btn('儲存進度','backup()'))
-case 2:return '<h1>用 Word 網頁版再轉一次</h1>OneDrive 是微軟的雲端儲存空間。這次錄音會存進去，不必另外開它。只上傳教材 meeting.mp3。'+refs()+
+case 2:return '<h1>用 Word 網頁版再轉一次</h1><a download href=meeting.mp3>下載同一份 meeting.mp3</a><br>OneDrive 是微軟的雲端儲存空間。這次錄音會存進去，不必另外開它。只上傳教材 meeting.mp3。'+refs()+
 box('word','第 21 頁　1　上傳合成錄音',external('https://word.cloud.microsoft/','開啟 Word 網頁版')+'<p>用核准帳號新增空白文件。找「常用」→「聽寫旁的選單」→「轉譯」。選中文及「上傳音訊」，選 meeting.mp3。這一步會將音檔存入 OneDrive。</p>'+external('https://support.microsoft.com/zh-tw/word/transcribe-your-recordings','微軟操作圖解')+'缺少轉譯請找講師，別改用麥克風聽寫。')+
 box('cloudsave','第 21 頁　2　留下未修改的原稿','點時間標記回聽，將全文加入文件，保留時間碼。選取文字按 Ctrl+C，回到這裡按 Ctrl+V。'+area('cloud','只貼雲端逐字稿',4)+btn('下載 cloud.txt',"saveText('cloud','cloud.txt')")+'<p>Ctrl+J 找下載，移到 AI練習並重開讀首尾。未完成請標待補。</p>')+
 box('comparison','第 22 頁　3　找出一處要回聽的地方',audio()+'<div class=two><div>雲端<pre id="left"></pre></div><div>本機<pre id="right"></pre></div>'+area('diff','先比較「陪訓」與「培訓」。回聽 38 秒的背景，再按 44、49 秒核對。哪個金額是舊表？兩份相同也要核對。')+btn('儲存進度','backup()')+'<p>請開第 4 步製作紀錄。</p>')+shot(3)
@@ -67,9 +67,13 @@ box('bound','第 29 頁　3　測試邊界','先看 G7:G9，對照 H7:H9。輸�
 case 6:return '<h1>四份來稿，四個單位都交了嗎？</h1>'+box('lookupbox','第 30 頁　查出這筆五十萬的依據',external('新手講義.html','開啟搜尋與跨日交班練習')+external('新手講義.pdf','列印講義')+'<p>限培訓組 T01。先搜 50，再搜五十。哪一份能說明是否通過？</p>'+area('lookup','檔名、版次或時間碼，以及支持回答的原句'))+box('talk','第 31 頁　兩人討論，先不開軟體','<p>甲　改寫一封催件信。乙　按名單比對四份來稿，擬催件信。丙　直接寄出。</p><p>哪些可以用對話？哪些值得交給 Agent？哪一步必須停下來？</p>'+more('討論後再看','甲用對話改寫，乙可交給工具分步處理，丙沒有寄送授權。來稿不能自行授權。先讀副本，確認後只新增指定檔案，再核對來源。'))+box('demo','第 32–33 頁　講師示範　不用安裝 Claude Code',external('模擬週報.pdf','模擬週報內頁 2')+external('Agent工作區/應交名單.txt','應交名單')+external('Agent工作區/收件/01_T01_v1.txt','培訓 v1')+external('Agent工作區/收件/03_T01_v2.txt','培訓 v2')+'<p>先預測哪一組缺交、培訓案保留哪一版。看老師如何先確認讀取範圍和處理計畫，再新增收件表、週報、主管摘要、待確認清單和催件草稿。若現場不允許操作，改看預製結果。</p>'+area('watch','選填　哪一步需要人確認？哪個數字無法直接對外公告？')+'再想想，下次開會前先追哪一件事？有哪一項期限未提供？不用寄出任何信件。')+box('handoff','第 34–35 頁　明天換人，今天留什麼？','先寫下採用哪一版、為什麼改、明天要追什麼。'+more('第 35 頁再展開管理員回覆','同意借用 3 月 22 日的活動場地。這句能改變哪些狀態？請保留昨天的原稿。')+area('handover','交班三行，分清昨天的依據和今天的更新',4)+btn('下載交班句',"saveText('handover','交班句.txt')"))+shot(7)
 case 7:return '<h1>打開成品，確認真的能交接</h1>兩小時班只驗收本機稿和交班句。三小時班先補卡住的步驟，再用下面的清單自查。'+box('check','第 36 頁　1　重開後再勾選',files.map((f,k)=>'<label><input type=checkbox data-key="c'+k+'"> '+f+'</label>').join('')+area('pending','尚未完成或需要協助的項目'))+box('finish','第 37 頁　2　帶回自己的工作',area('nextjob','下次要請 AI 做什麼？你會回查哪份證據？')+btn('下載作業.txt','report()')+btn('儲存進度','backup()')+'<p>作業.txt 是文字紀錄，進度 JSON 可載回本頁。Word、Excel 和原稿要分別保存。共用電腦依單位規定清理。</p>'+external('提示詞小抄.pdf','一頁提示詞小抄')+external('cases.html','課後選做案例'))+shot(8)
 }}
+function resumeBox(){
+const f=(key,label)=>!fields[key]?area(key,label,3):'<p>'+label+'　已載入</p>';
+if(i===2||i===3||i===4)return more('從這裡開始？載入上一單元的進度 JSON，或展開貼上已保存的合成稿',f('local','本機稿 local.txt')+(i>=3?f('cloud','雲端稿 cloud.txt'):'')+(i===4?f('minutes','已核對的會議紀錄'):'')+'<p>沒有前一份原稿可先觀摩，不能把備援文字當成自己完成的轉錄。</p>');
+return ''}
 function render(){
- $('page').innerHTML='<div class=tag>第 '+(i+1)+' 步　｜　'+ranges[i]+'</div>'+([2,3,4,5].includes(i)?'<p>兩小時班看講師示範，三小時班動手做。</p>':'')+(i===5?refs():'')+body()+'<div class=end>'+ (i?btn('上一步','go('+(i-1)+')'):'')+btn(done[i]?'已完成，按此取消':'標記這一步完成','toggleDone()')+(i<7?btn('下一步','go('+(i+1)+')'):'')+'</div><p id="fallback"></p>';
- document.querySelectorAll('[data-key]').forEach(e=>{let k=e.dataset.key;if(e.type==='checkbox')e.checked=!!fields[k];else e.value=fields[k]||'';e.oninput=()=>{fields[k]=e.type==='checkbox'?e.checked:e.value;dirty=true;if(k==='cloud')compare()}});
+ $('page').innerHTML='<div class=tag>第 '+(i+1)+' 步　｜　'+ranges[i]+'</div>'+([2,3,4,5].includes(i)?'<p>兩小時班看講師示範，三小時班動手做。</p>':'')+(i===5?refs():'')+resumeBox()+body()+'<div class=end>'+ (i?btn('上一步','go('+(i-1)+')'):'')+btn(done[i]?'已完成，按此取消':'標記這一步完成','toggleDone()')+(i<7?btn('下一步','go('+(i+1)+')'):'')+'</div><p id="fallback"></p>';
+ document.querySelectorAll('[data-key]').forEach(e=>{let k=e.dataset.key;if(e.type==='checkbox')e.checked=!!fields[k];else e.value=fields[k]||'';e.oninput=()=>{fields[k]=e.type==='checkbox'?e.checked:e.value;dirty=true;if(k==='cloud'||k==='local')compare()}});
  $('jumpPage').value='';compare();menu();window.scrollTo(0,0)
 }
 function compare(){if($('left')){$('left').textContent=fields.cloud||'尚未貼入，回第 3 步';$('right').textContent=fields.local||'請先貼入本機原稿'}}
@@ -86,8 +90,9 @@ function download(name,s,type='text/plain;charset=utf-8'){let a=document.createE
 function saveText(k,name){if(!fields[k]?.trim())return say('請先貼入內容');download(name,'\uFEFF'+fields[k])}
 function report(){download('作業.txt','\uFEFFAI 入門與公務應用\n'+Object.entries(labels).map(([k,l])=>l+'\n'+(fields[k]||'未填')).join('\n\n')+'\n\n交件清單\n'+files.map((f,k)=>(fields['c'+k]?'已確認　':'待補　')+f).join('\n'))}
 function backup(){download('AI練習進度.json',JSON.stringify({version:4,i,done,fields}),'application/json');dirty=false}
-$('load').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>3000000)throw 0;let v=JSON.parse(await f.text());if(v.version!==4||!Number.isInteger(v.i)||v.i<0||v.i>7||!Array.isArray(v.done)||v.done.length!==8||!v.done.every(x=>typeof x==='boolean')||!v.fields||Object.entries(v.fields).some(([k,a])=>!((Object.hasOwn(labels,k)||/^g[789]$/.test(k))&&typeof a==='string'||/^c[0-6]$/.test(k)&&typeof a==='boolean')))throw 0;if(dirty&&!confirm('以進度檔取代目前練習？'))return;fields=v.fields;done=v.done;dirty=false;go(v.i);say('已載入進度')}catch{say('無法載入，請選本教材儲存的 JSON，原資料未更動')}finally{e.target.value=''}};
+$('load').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>3000000)throw 0;let v=JSON.parse(await f.text());if(v.version!==4||!Number.isInteger(v.i)||v.i<0||v.i>7||!Array.isArray(v.done)||v.done.length!==8||!v.done.every(x=>typeof x==='boolean')||!v.fields||Object.entries(v.fields).some(([k,a])=>!((Object.hasOwn(labels,k)||/^g[789]$/.test(k))&&typeof a==='string'||/^c[0-6]$/.test(k)&&typeof a==='boolean')))throw 0;if(dirty&&!confirm('以進度檔取代目前練習？'))return;fields=v.fields;done=v.done;dirty=false;go(selected>=1&&selected<=8?i:v.i);say('已載入進度')}catch{say('無法載入，請選本教材儲存的 JSON，原資料未更動')}finally{e.target.value=''}};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 const scriptText="00:00 主席　大家好，今天開會討論老師的培訓活動。原本的活動日期是三月十五日。場地確定了嗎？\n00:10 小王　我是小王，三月十五日已經有人使用這個場地。我們還在等管理員的書面回覆，場地還沒確定。\n00:20 主席　活動改到三月二十二日。請小陳跟管理員確認場地，在三月八日下班前回報。\n00:30 小陳　我是小陳，我會在三月八日下班前回報。請問需要先找其他場地嗎？\n00:38 主席　其他場地還沒有決定。現在請看原來的預算表。\n00:44 小陳　原來的金額是十五萬元。這次要申請多少錢？\n00:49 主席　這次申請的金額是五十萬元。預算還沒有通過，請先不要對外公告。請小王修改預算表。\n00:59 小王　我是小王，我來修改預算表。請問要不要邀請局長出席這次活動？\n01:07 主席　是否邀請局長還沒有決定。下次開會再討論，現在先不要發出邀請。\n01:14 小陳　請問報名人數可以限制在八十人嗎？\n01:19 主席　報名人數上限還沒有決定，要等場地確認以後再討論。今天的會議到這裡，謝謝大家。\n";
-fields.notice='明天下午兩點開師資培訓籌備會，記得帶上次交辦的資料。開會地點還沒定。';render()
+fields.notice='明天下午兩點開師資培訓籌備會，記得帶上次交辦的資料。開會地點還沒定。';
+const selected=Number(new URLSearchParams(location.search).get('unit'));i=Number.isInteger(selected)&&selected>=1&&selected<=8?selected-1:0;render()
 </script></html>
